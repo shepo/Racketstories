@@ -1,6 +1,6 @@
 ---
 title: I was wrong about padel
-seoTitle: Padel courts at a tennis club: I voted against them
+seoTitle: Padel courts at a tennis club: I was wrong
 date: 2026-11-02T20:40
 author: malcolm
 labels: Padel, Tennis, Committee, Club life

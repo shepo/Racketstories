@@ -1,10 +1,10 @@
 ---
 title: "How hard can it be?" (Sunday sessions, a cautionary tale)
-seoTitle: Volunteering to run club racket sessions: how hard can it be?
+seoTitle: Volunteering to run club racket sessions
 date: 2026-07-07T18:40
 author: graham
 labels: Squash, Organising, Club life, Tennis
-description: A retired club volunteer took over Sunday morning racket sessions and found out how much admin the job really is, and what to look for in an app that takes it off you.
+description: A retired volunteer takes over Sunday morning racket sessions, finds out how much admin the job really is, and what to look for in an app to help.
 image: night-courts
 imageAlt: Aerial view of four floodlit tennis courts at night
 ---

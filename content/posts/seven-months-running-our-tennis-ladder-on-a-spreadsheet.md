@@ -1,10 +1,10 @@
 ---
 title: “It’s just a spreadsheet” (it was not just a spreadsheet)
-seoTitle: How to run a tennis ladder (and why not on a spreadsheet)
+seoTitle: How to run a tennis ladder at your club
 date: 2026-06-29T23:16
 author: dan
 labels: Tennis, Ladders, Box leagues, Organising
-description: A club player on seven months of running a tennis ladder by hand, why the spreadsheet nearly killed it, ladder vs box league, and the rules you need to agree before you start.
+description: Seven months running a club tennis ladder on a spreadsheet: why it nearly died, ladder vs box league, and the rules to agree before you start.
 image: racket-wall
 imageAlt: A wooden wall display of old and new tennis and padel rackets
 ---

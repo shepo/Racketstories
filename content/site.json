@@ -1,6 +1,6 @@
 {
   "title": "Racket Stories",
-  "seoTitle": "Racket Stories: club tennis, padel, pickleball and squash stories",
+  "seoTitle": "Racket Stories: club tennis, padel and squash stories",
   "description": "Tales from the tramlines. Real club players, real shanked volleys, real WhatsApp groups that got out of hand.",
   "tagline": "Tennis, padel, squash, pickleball and the people who organise them (badly, then less badly).",
   "language": "en-GB",
@@ -83,5 +83,6 @@
     "host": "https://p.racketstories.com",
     "assets": "https://p.racketstories.com",
     "ui": "https://eu.posthog.com"
-  }
+  },
+  "metaDescription": "Funny, true-to-life stories from club tennis, padel, squash and pickleball: mixers, ladders, committees and the people who organise them."
 }
