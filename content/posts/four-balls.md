@@ -1,6 +1,6 @@
 ---
 title: The first set took 45 minutes. It finished 6-2.
-date: 2026-11-06T21:30
+date: 2026-12-01T10:25
 author: terry
 labels: Tennis, Rants, Club life
 description: A tennis coach plays a club league match against an opponent who has to account for all four balls, and confirm the brand, before every single serve.
@@ -11,8 +11,6 @@ imageAlt: A tennis player in a white shirt and headband waiting to receive serve
 The first set took forty-five minutes.
 
 Not because it was close. It finished 6-2. Not because of long rallies either. I've had longer rallies with the ball machine. It took forty-five minutes because of the balls.
-
-![Player waiting to receive](clay-court "This is me. Waiting. Not for the serve. For the counting.")
 
 <!--more-->
 
