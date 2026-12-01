@@ -1,6 +1,6 @@
 ---
 title: I called him Dave all night. His name is Barry.
-date: 2026-11-06T21:05
+date: 2026-12-01T10:20
 author: mel
 labels: Mixers, Club life, Beginners
 description: A coach goes to another club's social as a player, has a lovely long chat with a man between games, and calls him the wrong name all evening. Nobody stopped her.
