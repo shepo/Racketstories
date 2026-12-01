@@ -1,9 +1,10 @@
 ---
 title: I called him Dave all night. His name is Barry.
+seoTitle: Forgetting names at a tennis club social
 date: 2026-12-01T10:20
 author: mel
 labels: Mixers, Club life, Beginners
-description: A coach goes to another club's social as a player, has a lovely long chat with a man between games, and calls him the wrong name all evening. Nobody stopped her.
+description: A coach goes to another club's social as a player, has a long chat with a man between games, and calls him the wrong name all evening. Nobody stopped her.
 image: organiser-cartoon
 imageAlt: Cartoon of a crowd of tennis players all asking a harassed organiser who they're playing with and when
 ---

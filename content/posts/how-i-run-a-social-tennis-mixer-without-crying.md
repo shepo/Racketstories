@@ -1,10 +1,10 @@
 ---
 title: Spread the good ones out. That's it. That's the secret.
-seoTitle: How to run a social tennis mixer: spread the good players
+seoTitle: How to run a social tennis mixer
 date: 2026-06-29T08:05
 author: bev
 labels: Mixers, Organising, Tennis, Padel, Pickleball
-description: An organiser's one big tip for running a social tennis mixer (also padel and pickleball): spread your strongest players across the courts, rotate partners, and have the draw ready before anyone arrives.
+description: An organiser's one big tip for a social tennis, padel or pickleball mixer: spread the strongest players across the courts, rotate partners, have the draw ready.
 image: just-friendly
 imageAlt: Cartoon of a padel doubles match where two players are clearly much stronger than the other two
 ---

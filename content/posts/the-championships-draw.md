@@ -1,6 +1,6 @@
 ---
 title: Twenty-three names and thirty-two lines
-seoTitle: How to do a club championships draw with byes, by hand
+seoTitle: Club championships draw with byes, by hand
 date: 2026-10-24T21:20
 author: malcolm
 labels: Tennis, Committee, Club life

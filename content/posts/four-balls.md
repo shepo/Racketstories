@@ -1,5 +1,6 @@
 ---
 title: The first set took 45 minutes. It finished 6-2.
+seoTitle: Slow opponents in club league tennis
 date: 2026-12-01T10:25
 author: terry
 labels: Tennis, Rants, Club life
