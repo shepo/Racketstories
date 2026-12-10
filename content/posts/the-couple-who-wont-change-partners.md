@@ -4,7 +4,7 @@ seoTitle: Changing partners at social tennis
 date: 2026-12-10T20:40
 author: malcolm
 labels: Tennis, Mixers, Club life, Committee
-description: How do you get people to change partners at social tennis? A club chair tries four times to write a polite rule for the couple who never swap, and gives up.
+description: How do you get people to change partners at social tennis? A club chair drafts four polite rules for the couple who never swap. One of them works.
 image: noticeboard
 imageAlt: A club noticeboard covered in pinned notices and fixture lists
 ---
