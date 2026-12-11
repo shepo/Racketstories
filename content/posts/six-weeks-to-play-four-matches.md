@@ -1,6 +1,6 @@
 ---
 title: Six weeks to play four matches. A diary.
-seoTitle: Tennis box league: why nobody plays until the deadline
+seoTitle: Tennis box leagues: why nobody plays early
 date: 2026-10-27T21:10
 author: terry
 labels: Tennis, Box leagues, Organising, Rants

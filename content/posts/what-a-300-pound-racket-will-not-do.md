@@ -1,6 +1,6 @@
 ---
 title: What a £300 racket will not do for you
-seoTitle: Will an expensive tennis racket improve your game?
+seoTitle: Will an expensive racket improve your game?
 date: 2026-11-06T09:01
 author: terry
 labels: Tennis, Coaching, Rants

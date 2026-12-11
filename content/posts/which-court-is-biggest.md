@@ -1,6 +1,6 @@
 ---
 title: Which court is biggest? A bar argument, settled
-seoTitle: Tennis vs padel vs squash vs pickleball court sizes
+seoTitle: Tennis vs padel vs squash court sizes
 date: 2026-11-06T09:16
 author: malcolm
 labels: Mixers, Club life, Padel, Pickleball
