@@ -3,6 +3,7 @@ title: They only want to serve. All of them. The whole hour.
 date: 2026-11-10T20:40
 author: mel
 labels: Juniors, Coaching, Tennis
+seoTitle: Junior tennis coaching: too much serving
 description: A coach times an hour of a junior group who would happily do nothing but serve, and works out how many rallies actually happened.
 image: racket-wall
 imageAlt: Tennis rackets hanging on a clubhouse wall
