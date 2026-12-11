@@ -20,7 +20,13 @@ const ANALYTICS = process.env.POSTHOG === '1' || (!!process.env.WORKERS_CI && !P
 const readJSON = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const site = readJSON('content/site.json');
 const authors = readJSON('content/authors.json');
-const comments = readJSON('content/comments.json');
+// One file per post, content/comments/<slug>.json, so post PRs never edit a shared file.
+const comments = Object.fromEntries(
+  fs.readdirSync(path.join(ROOT, 'content/comments'))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => [f.slice(0, -5), readJSON(`content/comments/${f}`)]),
+);
+const labelInfo = readJSON('content/labels.json');
 
 // ---------- helpers ----------
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -165,6 +171,10 @@ const posts = fs.readdirSync(path.join(ROOT, 'content/posts')).filter((f) => f.e
   };
 }).sort((a, b) => sortKey(b.t).localeCompare(sortKey(a.t)));
 
+for (const slug of Object.keys(comments)) {
+  if (!posts.some((p) => p.slug === slug)) throw new Error(`content/comments/${slug}.json: no post with that slug`);
+}
+
 const labelIndex = {};
 for (const p of posts) for (const l of p.labels) (labelIndex[l] ||= []).push(p);
 const labelPath = (l) => `/search/label/${slugify(l)}/`;
@@ -236,8 +246,34 @@ const cookieBar = ANALYTICS ? `<div class="cookie-bar" id="cookie-bar" role="dia
 ${inlineScript(`(function(){var b=document.getElementById("cookie-bar"),k="rs_cookies",c=null;if(!b)return;try{c=localStorage.getItem(k)}catch(e){}function clearPh(){try{window.posthog&&posthog.set_config&&posthog.set_config({persistence:"memory"})}catch(e){}var h=location.hostname,ds=["","; domain="+h,"; domain=."+h,"; domain=."+h.split(".").slice(-2).join(".")];document.cookie.split(";").forEach(function(x){var n=x.split("=")[0].trim();if(n.indexOf("ph_")===0)ds.forEach(function(d){document.cookie=n+"=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/"+d})});try{Object.keys(localStorage).forEach(function(n){if(n.indexOf("ph_")===0)localStorage.removeItem(n)})}catch(e){}}function pick(v){try{localStorage.setItem(k,v)}catch(e){}if(v==="no")clearPh();b.hidden=true}if(!c)b.hidden=false;document.getElementById("cookie-yes").onclick=function(){pick("yes")};document.getElementById("cookie-no").onclick=function(){pick("no")};var s=document.getElementById("cookie-settings");if(s)s.onclick=function(e){e.preventDefault();b.hidden=false;b.scrollIntoView&&b.scrollIntoView()}})();`)}` : '';
 const randomScript = inlineScript(`document.getElementById('nb').onclick=function(e){var u=${JSON.stringify(posts.map((p) => url(p.path)))};e.preventDefault();location.href=u[Math.floor(Math.random()*u.length)]}`);
 
-function layout({ title, description, pathName, body, open, ogImage, ogType = 'website', jsonld = [], noindex = false }) {
-  const fullTitle = pathName === '/' ? `${site.title}: ${site.description.split('.')[0]}` : `${title} | ${site.title}`;
+// Google shows roughly 60 characters of a title and 160 of a description.
+const MAX_TITLE = 60;
+const MAX_DESC = 160;
+// Shorten generated text for a meta description: whole sentences if they fit, else whole words.
+function metaDesc(text, max = MAX_DESC) {
+  const t = text.replace(/\s+/g, ' ').trim();
+  if (t.length <= max) return t;
+  const cut = t.slice(0, max);
+  const sentence = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '));
+  if (sentence > max * 0.4) return cut.slice(0, sentence + 1);
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,;:(-]+$/, '') + '…';
+}
+
+// "Racket Stories posts from May 2026: A; B; and 3 more." kept under MAX_DESC, never cutting a title.
+function archiveDesc(name, list) {
+  const head = `${site.title} posts from ${name}: `;
+  for (let k = list.length; k > 0; k--) {
+    const more = list.length - k;
+    const text = head + list.slice(0, k).map((p) => p.title.replace(/[.!?]+$/, '')).join('; ') + (more ? `; and ${more} more.` : '.');
+    if (text.length <= MAX_DESC) return text;
+  }
+  return metaDesc(`${head}${list.length} stories.`);
+}
+
+function layout({ title, seoTitle, description, pathName, body, open, ogImage, ogType = 'website', jsonld = [], noindex = false }) {
+  const fullTitle = pathName === '/' ? (site.seoTitle || `${site.title}: ${site.description.split('.')[0]}`) : `${seoTitle || title} | ${site.title}`;
+  if (!noindex && fullTitle.length > MAX_TITLE) throw new Error(`${pathName}: title is ${fullTitle.length} characters (max ${MAX_TITLE}, including " | ${site.title}"). Shorten seoTitle: "${fullTitle}"`);
+  if (!noindex && description.length > MAX_DESC) throw new Error(`${pathName}: description is ${description.length} characters (max ${MAX_DESC}). Shorten it.`);
   const og = ogImage ? abs(image(ogImage).jpg) : abs(image('racket-wall').jpg);
   return `<!doctype html>
 <html lang="${site.language}">
@@ -374,7 +410,7 @@ for (let n = 1; n <= pageCount; n++) {
   const list = posts.slice((n - 1) * per, n * per);
   write(pagePath(n), layout({
     title: n === 1 ? site.title : `${site.title} - page ${n}`,
-    description: n === 1 ? `${site.description} ${site.tagline}` : `Older stories from ${site.title}, page ${n}. ${site.tagline}`,
+    description: n === 1 ? (site.metaDescription || metaDesc(`${site.description} ${site.tagline}`)) : metaDesc(`Older stories from ${site.title}, page ${n}. ${site.tagline}`),
     pathName: pagePath(n),
     open: list[0].t,
     jsonld: n === 1 ? [
@@ -430,17 +466,21 @@ ${related.length ? `<div class="related"><h4>You might also like:</h4><ul>${rela
 <span>${older ? `<a href="${url(older.path)}" rel="next" title="${esc(older.title)}">Older Post &raquo;</a>` : ''}</span>
 </nav>
 <div class="feed-links">Subscribe to: <a href="${url('/feeds/posts/default.xml')}">Posts (Atom)</a></div>`;
-  write(p.path, layout({ title: p.title, description: p.description, pathName: p.path, open: p.t, ogImage: p.image, ogType: 'article', jsonld, body }), { lastmod: iso(p.t) });
+  write(p.path, layout({ title: p.title, seoTitle: p.seoTitle, description: p.description, pathName: p.path, open: p.t, ogImage: p.image, ogType: 'article', jsonld, body }), { lastmod: iso(p.t) });
 });
 
 // labels
 for (const [l, list] of Object.entries(labelIndex)) {
+  const info = labelInfo[l];
+  if (!info) throw new Error(`content/labels.json: no intro for label "${l}"`);
   write(labelPath(l), layout({
     title: `${l} stories`,
-    description: `Every Racket Stories post labelled ${l}: ${list.map((p) => p.title).join('; ')}.`.slice(0, 300),
+    seoTitle: info.seoTitle,
+    description: info.description || metaDesc(info.intro),
     pathName: labelPath(l),
     open: list[0].t,
-    body: `<div class="status-msg">Showing posts with label <b>${esc(l)}</b>. <a href="${url('/')}">Show all posts</a></div>${postList(list)}${pager(null, null)}`,
+    body: `<div class="label-intro"><h1 class="post-title">${esc(l)}</h1><p>${esc(info.intro)}</p></div>
+<div class="status-msg">Showing ${list.length} post${list.length === 1 ? '' : 's'} with label <b>${esc(l)}</b>. <a href="${url('/')}">Show all posts</a></div>${postList(list)}${pager(null, null)}`,
   }));
 }
 
@@ -451,7 +491,7 @@ for (const [ym, list] of Object.entries(byMonth)) {
   const [y, mo] = ym.split('/');
   const name = `${MONTHS[+mo - 1]} ${y}`;
   write(`/${ym}/`, layout({
-    title: `${name} archive`, description: `Racket Stories posts from ${name}: ${list.map((p) => p.title).join('; ')}.`.slice(0, 300),
+    title: `${name} archive`, description: archiveDesc(name, list),
     pathName: `/${ym}/`, open: list[0].t,
     body: `<div class="status-msg">Showing posts from <b>${name}</b>. <a href="${url('/')}">Show all posts</a></div>${postList(list)}${pager(null, null)}`,
   }));
