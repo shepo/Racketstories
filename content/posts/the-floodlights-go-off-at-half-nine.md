@@ -3,7 +3,8 @@ title: The floodlights go off at half nine
 date: 2026-11-07T20:50
 author: malcolm
 labels: Tennis, Club life, Committee
-description: A club chair on the floodlight timer that switches off at 21:30 sharp, mid-point, every winter evening, and the planning condition nobody is allowed to argue with.
+seoTitle: Floodlight curfews at tennis clubs
+description: A club chair on the floodlight timer that switches off at 21:30 sharp, mid-point, every winter evening, and the planning condition nobody can argue with.
 image: noticeboard
 imageAlt: A club noticeboard covered in pinned notices and fixture lists
 ---
