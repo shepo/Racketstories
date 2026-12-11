@@ -4,7 +4,7 @@ seoTitle: Pickleball noise complaints from neighbours
 date: 2026-11-26T20:30
 author: mel
 labels: Pickleball, Club life, Coaching
-description: Pickleball noise complaints from a neighbour, from the coach who runs the Saturday drop-in. Yes, pickleball is louder than tennis. Here's why, and what actually helped.
+description: Pickleball noise complaints from a neighbour, from the coach who runs the Saturday drop-in. Yes, it's louder than tennis. Here's why, and what actually helped.
 image: just-friendly
 imageAlt: Players chatting at the net after a friendly game
 ---
