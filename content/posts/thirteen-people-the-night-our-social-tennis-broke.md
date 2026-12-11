@@ -1,5 +1,6 @@
 ---
 title: Thirteen. It was thirteen people that broke it.
+seoTitle: When a social tennis group gets too big
 date: 2026-05-14T20:31
 author: bev
 labels: Organising, Mixers, Tennis

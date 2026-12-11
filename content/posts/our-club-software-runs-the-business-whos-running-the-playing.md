@@ -1,9 +1,10 @@
 ---
 title: Nineteen meetings and it still can't tell me who wants a game
+seoTitle: Club software can't tell who wants a game
 date: 2026-10-13T21:14
 author: graham
 labels: Club life, Rants, Squash, Organising
-description: A squash section secretary on nineteen committee meetings about club software, a system built around admin and payments instead of playing, and why the club is now looking at a club-branded app for the playing side.
+description: A squash section secretary on nineteen meetings about club software that handles admin and payments but still can't tell anyone who wants a game.
 image: clay-court
 imageAlt: A tennis player in a white shirt and headband waiting to receive serve on a court
 ---
