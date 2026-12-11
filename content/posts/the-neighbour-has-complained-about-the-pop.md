@@ -1,6 +1,6 @@
 ---
 title: The neighbour has complained about the POP
-seoTitle: Pickleball noise complaints: what the neighbour actually hears
+seoTitle: Pickleball noise complaints from neighbours
 date: 2026-11-26T20:30
 author: mel
 labels: Pickleball, Club life, Coaching
