@@ -3,6 +3,7 @@ title: The courts are full, apparently. I went and looked.
 date: 2026-11-19T20:40
 author: malcolm
 labels: Tennis, Club life, Committee
+seoTitle: Tennis club waiting lists: are courts full?
 description: A club chair spends a Tuesday on a folding chair watching the courts that are too full to let anyone off the waiting list.
 image: saturday-cartoon
 imageAlt: Cartoon of a lone tennis player standing above dozens of empty courts asking where everyone is
