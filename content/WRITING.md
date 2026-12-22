@@ -1,10 +1,10 @@
 # Writing a Racket Stories post
 
-This is the house guide for new posts. The scheduled writer follows it every 3 days, and so should anyone adding a post by hand.
+This is the house guide for new posts. The scheduled writer follows it every Thursday, and so should anyone adding a post by hand.
 
 ## Who writes
 
-New posts come from a **coach or a club/group chair**, in one of three moods. Rotate so the same voice doesn't appear twice in a row. Check the newest posts in `content/posts/` first.
+New posts come from a **coach or a club/group chair**, in one of three moods. Rotate so the same voice doesn't appear twice in a row. Check the newest posts in `content/posts/` and the open post PRs first, because several drafts are usually waiting.
 
 | Author key | Who | Mood | Voice |
 |---|---|---|---|
@@ -35,7 +35,7 @@ Pick **one** small, specific gripe, joy or observation about **tennis, picklebal
 - **Padel posts are pro padel.** The post itself takes padel's side: it brings new and younger people into clubs, it's easy to start, it's good for a club. The **comments push back** from the tennis side: padel is mostly busy only in the evenings while tennis is played all day and all evening, it's noisy, and no tennis court should be dug up for it. Never argue in a post for converting or removing tennis courts. Jake's view is that the two should co-exist.
 - Over-subscription is a nice problem: the answer is fitting everyone in (rotations, sit-outs, more sessions), never capping numbers.
 
-Don't repeat a topic already on the blog. Skim the titles in `content/posts/` before choosing.
+Don't repeat a topic already on the blog. Skim the titles in `content/posts/` and in the open post PRs before choosing.
 
 ## How it should read
 
@@ -68,7 +68,7 @@ Create `content/posts/<short-hyphenated-slug>.md`:
 ---
 title: A short title the author would actually write
 seoTitle: The topic in the words someone would search   # goes in the browser tab and Google only
-date: YYYY-MM-DDTHH:MM        # today's date, an evening time, UK local
+date: YYYY-MM-DDTHH:MM        # today's date, an evening time, UK local (reset on publishing)
 author: terry                 # terry, mel or malcolm
 labels: Pickleball, Coaching, Club life
 description: One or two plain sentences for Google and link previews (no hype). Name the topic in plain words.
@@ -85,18 +85,18 @@ Opening paragraph or two (these show on the home page).
 The rest.
 ```
 
-- Labels: reuse existing ones where they fit (`Tennis`, `Padel`, `Pickleball`, `Squash`, `Coaching`, `Club life`, `Rants`, `Beginners`, `Mixers`, `Ladders`, `Organising`, `Levels`, `Juniors`, `Committee`). Two to four labels. A brand new label also needs an entry in `content/labels.json` (a `seoTitle` of 43 characters at most, a `description` of 160 characters at most, and a two or three sentence `intro` for its label page), or the build stops.
+- Labels: reuse existing ones where they fit (`Tennis`, `Padel`, `Pickleball`, `Squash`, `Coaching`, `Club life`, `Rants`, `Beginners`, `Mixers`, `Ladders`, `Box leagues`, `Organising`, `Levels`, `Finding a game`, `Juniors`, `Committee`). Two to four labels. A brand new label also needs an entry in `content/labels.json` (a `seoTitle` of 43 characters at most, a `description` of 160 characters at most, and a two or three sentence `intro` for its label page), or the build stops.
 - Images available: `clay-court`, `just-friendly`, `level-up`, `night-courts`, `noticeboard`, `organiser-cartoon`, `organiser-desk`, `racket-wall`, `saturday-cartoon`. Pick the least recently used one that fits.
 - Markdown parser quirks: a paragraph starting with `1.` becomes a list; don't start a line with a number and a full stop unless you want a list. Don't put straight double quotes inside the image caption.
 
 ## Comments
 
-Add 2 to 4 comments for the post in a new file, `content/comments/<slug>.json` (a JSON array, same slug as the post file). Never edit another post's comments file. Commenters can be made-up first names, `Anonymous`, or the regular authors (`{"author": "bev", ...}`). They should bicker, agree or go off topic like real blog comments. Mix in readers from other clubs ("Sarah, club captain", "Anonymous"), so it doesn't read like the same six people talking to each other. Comment times must be after the post time.
+Add 2 to 4 comments for the post in a new file, `content/comments/<slug>.json` (a JSON array, same slug as the post file, or the build stops). Never edit another post's comments file. Commenters can be made-up first names, `Anonymous`, or the regular authors (`{"author": "bev", ...}`). They should bicker, agree or go off topic like real blog comments. Mix in readers from other clubs ("Sarah, club captain", "Anonymous"), so it doesn't read like the same six people talking to each other. Comment times must be after the post time.
 
 The comments are where Rallio fits best. Most posts should have **one** comment that mentions it naturally, linked to the page that matches the problem in the post (`/mixers/`, `/ladders/`, `/box-leagues/`, `/for-coaches/`, `/for-clubs/`, `/for-groups/`, `/pickleball/`, `/padel/` or `/tennis/`). Usually that's Jake replying with a practical tip, or a reader saying what their club uses. It should answer the gripe in the post, not sell. One Rallio comment per post at most, and the other comments carry on bickering. Markdown links work in comments: `[Rallio](https://rallio.io/mixers/)`.
 
 ```json
-"my-post-slug": [
+[
   { "name": "Sue W", "date": "2026-10-17T21:40", "text": "..." },
   { "author": "terry", "date": "2026-10-18T07:02", "text": "..." }
 ]
@@ -104,7 +104,7 @@ The comments are where Rallio fits best. Most posts should have **one** comment 
 
 ## Before opening the PR
 
-1. `npm run build` must succeed. It builds the site and runs `scripts/security-check.mjs`, which checks every internal link resolves and that nothing unsafe got in (raw `<script>`, `javascript:` links, external images or embeds).
+1. `npm run build` must succeed. It builds the site and runs `scripts/security-check.mjs`, which checks that every internal link resolves and that nothing unsafe got in (raw `<script>`, `javascript:` links, external images or embeds).
 2. Don't put raw HTML in a post. Plain markdown only.
 3. Re-read the post out loud in your head. If it sounds like an article, rough it up.
-4. Commit on a branch called `claude/post-YYYY-MM-DD` and open a **draft PR** against `master`. The title is the post title and the body has a 2-line summary (author, mood, topic). Never merge it: Jake reviews and merges.
+4. Commit on a branch called `claude/post-YYYY-MM-DD` and open a **draft PR** against `master`. The title is the post title and the body has a 2-line summary (author, mood, topic). Never merge it until Jake says to. The steps for publishing are in the README, under "Publishing a story".
