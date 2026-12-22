@@ -1,6 +1,6 @@
 ---
 title: The floodlights go off at half nine
-date: 2026-11-07T20:50
+date: 2026-12-22T09:11
 author: malcolm
 labels: Tennis, Club life, Committee
 seoTitle: Floodlight curfews at tennis clubs
